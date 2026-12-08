@@ -52,6 +52,8 @@
     "claimIds": [
       "research-guarded-orchestration",
       "research-guarded-orchestration-domain",
+      "research-guarded-orchestration-backend",
+      "research-guarded-orchestration-measurements",
       "publication-works26-accepted",
       "publication-works26-presented"
     ]

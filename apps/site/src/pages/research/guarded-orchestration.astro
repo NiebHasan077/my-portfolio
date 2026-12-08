@@ -101,7 +101,16 @@ const sections = [
 
   <section id="results">
     <h2>Results</h2>
-    <p>The results are in the <a href={refs.works26Paper}>WORKS26 paper</a>, published in the SC26 workshop proceedings.</p>
+    <div class="stats">
+      <div class="stat"><b>98.5%</b><span>feature-extraction accuracy over 300 cases</span></div>
+      <div class="stat"><b>300 of 300</b><span>reliability scenario evaluations passed</span></div>
+    </div>
+    <p>
+      With a cloud-hosted language model, the workflow reached 98.5% feature-extraction accuracy over 300 cases. A separate reliability evaluation ran six interaction scenarios over 50 nanoparticle configurations, and all 300 scenario evaluations passed.
+    </p>
+    <p>
+      The predictions come from the trained backend, 178 per-protein classifiers that reach 87.13% AUC-ROC. That figure measures the prediction models, not the orchestration layer. Details are in the <a href={refs.works26Paper}>WORKS26 paper</a>, published in the SC26 workshop proceedings.
+    </p>
   </section>
 
   <section id="cite">

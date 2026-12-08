@@ -27,27 +27,24 @@
 - Configure the private Slack webhook and local Codex notifier if desired.
 - Review two report-only weekly audits before enabling low-risk draft-fix proposals.
 
-## Held claims and their release trigger
+## Held claims
 
-Three entries sit in the ledger with `approved: false`, so no published record may reference them and content validation still passes.
+One entry sits in the ledger with `approved: false`, so no published record may reference it and content validation still passes.
 
 - `project-kona-cache-exclusion` records that no Kona Token Trade performance metric is published. It is an exclusion record and stays unapproved permanently.
-- `research-guarded-orchestration-backend` carries the 178-classifier protein-corona backend and its 87.13% AUC-ROC. These are collaborator-side model figures rather than a result of the orchestration layer.
-- `research-guarded-orchestration-measurements` carries the 98.5% feature-extraction accuracy across 300 cases and the 300 of 300 reliability scenarios. This is the orchestration layer's own measured result.
 
-Both research entries were held on 2026-09-20 rather than rejected. Neither figure has a source a reader can verify until the WORKS26 proceedings page is public in November 2026, and the case-study page currently earns more from stating the omission than it would gain from an uncheckable number. The resume carries the figures to recruiters in the meantime.
+The two WORKS26 result entries were held from 2026-09-20 until the proceedings were public. The owner approved them on 2026-12-07, citing the published paper:
 
-Release trigger: the WORKS26 proceedings page goes live. At that point approve both entries with a citable link, reference them from the guarded-orchestration record, rewrite the Results section on `/research/guarded-orchestration/`, and update the browser assertion in `apps/site/tests/site.spec.ts` that currently requires `98.5%` to be absent.
+- `research-guarded-orchestration-measurements` is the orchestration layer's own result: 98.5% feature extraction over 300 cases, and 300 of 300 reliability evaluations.
+- `research-guarded-orchestration-backend` is the backend's 87.13% AUC-ROC over 178 classifiers. The page marks it as the prediction models' figure, not the orchestration layer's.
 
-The application domain itself is now covered by the approved `research-guarded-orchestration-domain` entry, which carries no measured result. It backs the sentence on the case-study page naming protein-corona prediction, which previously had no ledger entry behind it.
+The application domain is covered by the approved `research-guarded-orchestration-domain` entry.
 
 ## Claims intentionally withheld
 
 - Kona Token Trade performance metrics and GPA on website pages. The owner chose to keep the caching figure and GPA in the downloadable résumé PDF only; citation counts appear on Publications since 2026-11-13 (on About from 2026-11-10).
 - Agentic Data Transfer Optimizer results beyond the headline figures the owner approved on 2026-10-29 (94–98% of the best fixed setting, up to 84.5 Gbps, on CloudLab and an InfiniBand cluster).
 - NetBench findings beyond the mean scores. Since 2026-11-18 the site shows the paper's mean-score table (paper under review); paired differences, significance tests, and the rest of the analysis wait until the paper is published.
-- WORKS26 specifics until the proceedings are public (not yet online on 2026-11-19, after the paper was presented on 15 November): the page shows only a redrawn workflow and an illustrative conversation with changed values and no predictions.
-- Collaborator-side and backend evaluation figures behind the accepted orchestration paper.
 - Private addresses, phone numbers, test scores, and any unapproved extracurricular detail.
 
 ## Local QA baseline

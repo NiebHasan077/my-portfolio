@@ -214,7 +214,13 @@ test("guarded orchestration replay blocks until inputs are complete", async ({
   for (let i = 0; i < 3; i++)
     await replay.getByRole("button", { name: "Next step" }).click();
   await expect(gate).toHaveText("Blocked: 7 inputs missing");
-  await expect(page.getByText(/98\.5|87\.13|178/)).toHaveCount(0);
+  const results = page.locator("#results");
+  await expect(results).toContainText("98.5%");
+  await expect(results).toContainText("300 of 300");
+  await expect(results).toContainText("not the orchestration layer");
+  await expect(
+    results.getByRole("link", { name: "WORKS26 paper" }),
+  ).toHaveAttribute("href", /computer\.org\/csdl/);
   await expect(
     page.getByRole("link", { name: /GitHub/ }).first(),
   ).toHaveAttribute(

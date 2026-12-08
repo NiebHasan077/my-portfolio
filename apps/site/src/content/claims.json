@@ -252,20 +252,20 @@
   {
     "id": "research-guarded-orchestration-backend",
     "statement": "The guarded orchestration workflow was instantiated for protein-corona prediction over a backend of 178 per-protein classifiers reporting 87.13% AUC-ROC, in collaboration with Louisiana State University.",
-    "evidence": "owner-provided 2026 research CV and the accepted WORKS26 paper; awaiting a public proceedings link and owner approval",
-    "publicSafe": false,
-    "approved": false,
-    "lastVerified": null,
-    "notes": "Collaborator-side model figures rather than a result of the orchestration layer; preserve that boundary in any published wording. Held unapproved on 2026-09-20. The figure has no source a reader can verify until the WORKS26 proceedings page is public in November 2026. Revisit then, approve with a citable link, and update the evidence-boundary wording on /research/guarded-orchestration/ in the same change."
+    "evidence": "the published WORKS26 paper's abstract, https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100a495/2lkuE4wtKzS, read 2026-12-07; owner approved publishing it on 2026-12-07",
+    "publicSafe": true,
+    "approved": true,
+    "lastVerified": "2026-12-07",
+    "notes": "Collaborator-side model figures rather than a result of the orchestration layer; the Results section on /research/guarded-orchestration/ says so. Held unapproved from 2026-09-20 until the proceedings were public."
   },
   {
     "id": "research-guarded-orchestration-measurements",
-    "statement": "The guarded orchestration layer measured 98.5% feature-extraction accuracy across 300 cases and passed 300 of 300 reliability scenarios spanning 50 nanoparticle configurations.",
-    "evidence": "owner-provided 2026 research CV and the accepted WORKS26 paper; awaiting a public proceedings link and owner approval",
-    "publicSafe": false,
-    "approved": false,
-    "lastVerified": null,
-    "notes": "The orchestration layer's own measured result and the strongest available evidence for the WORKS26 case study. Held unapproved on 2026-09-20. The figure has no source a reader can verify until the WORKS26 proceedings page is public in November 2026. Revisit then, approve with a citable link, and update the evidence-boundary wording on /research/guarded-orchestration/ in the same change."
+    "statement": "With a cloud-hosted language model, the guarded orchestration workflow measured 98.5% feature-extraction accuracy over 300 cases; a separate reliability evaluation of six interaction scenarios over 50 nanoparticle configurations passed all 300 scenario evaluations.",
+    "evidence": "the published WORKS26 paper's abstract, https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100a495/2lkuE4wtKzS, read 2026-12-07; owner approved publishing it on 2026-12-07",
+    "publicSafe": true,
+    "approved": true,
+    "lastVerified": "2026-12-07",
+    "notes": "The orchestration layer's own measured result. Held unapproved from 2026-09-20 until the proceedings were public and the owner approved."
   },
   {
     "id": "identity-availability-2027",
