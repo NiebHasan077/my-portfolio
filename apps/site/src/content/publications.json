@@ -4,11 +4,15 @@
     "publish": true,
     "title": "Guarded, State-Aware Orchestration for Schema-Constrained Scientific Model Execution",
     "authors": ["N. H. Neom", "M. R. Gartia", "M. Arifuzzaman"],
-    "venue": "21st Workshop on Workflows in Support of Large-Scale Science (WORKS26), held with SC26",
-    "status": "accepted",
+    "venue": "21st Workshop on Workflows in Support of Large-Scale Science (WORKS26), in the SC26 workshop proceedings (SC26-W), pp. 513–520",
+    "status": "published",
     "year": 2026,
     "presented": "Chicago, 15 November 2026",
     "links": [
+      {
+        "label": "Paper",
+        "href": "https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100a495/2lkuE4wtKzS"
+      },
       {
         "label": "Project page",
         "href": "/research/guarded-orchestration/"
@@ -25,7 +29,8 @@
     "claimIds": [
       "publication-works26-accepted",
       "publication-works26-authors",
-      "publication-works26-presented"
+      "publication-works26-presented",
+      "publication-works26-published"
     ]
   },
   {
@@ -33,14 +38,18 @@
     "publish": true,
     "title": "Self-Tuning Segmented Retrieval of Large-Scale Genomic Data",
     "authors": ["R. M. Swargo", "N. H. Neom", "M. Arifuzzaman"],
-    "venue": "22nd IEEE International Conference on e-Science (eScience 2026), short paper",
-    "status": "accepted",
+    "venue": "22nd IEEE International Conference on e-Science (eScience 2026), short paper, pp. 473–479",
+    "status": "published",
     "year": 2026,
     "presented": "Naples, 2 October 2026",
     "links": [
       {
-        "label": "Accepted papers",
-        "href": "https://www.escience-conference.org/2026/papers"
+        "label": "DOI",
+        "href": "https://doi.org/10.1109/eScience70237.2026.00063"
+      },
+      {
+        "label": "IEEE Xplore",
+        "href": "https://ieeexplore.ieee.org/document/11761199"
       },
       {
         "label": "Timetable",
@@ -50,7 +59,8 @@
     "claimIds": [
       "publication-escience-accepted",
       "publication-escience-authors",
-      "publication-escience-presented"
+      "publication-escience-presented",
+      "publication-escience-published"
     ]
   },
   {

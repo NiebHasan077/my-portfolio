@@ -16,6 +16,8 @@ export const refs = {
 
   // Venues and testbeds
   works26: "https://works-workshop.org/",
+  works26Paper:
+    "https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100a495/2lkuE4wtKzS",
   sc26: "https://sc26.supercomputing.org/",
   escience2026: "https://www.escience-conference.org/2026/",
   cloudlab: "https://www.cloudlab.us/",

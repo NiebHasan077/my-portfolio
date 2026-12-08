@@ -24,7 +24,7 @@
     "id": "card-personalization",
     "publish": true,
     "title": "Card Personalization System",
-    "summary": "Redeployed Kona I's smart-card personalization system from its head office in South Korea to Bangladesh: studied the specifications, learned the running system, set it up in the Bangladesh office, configured it for different customers, and personalized cards end to end.",
+    "summary": "Adapted Kona I's smart-card personalization system from its head office in South Korea for use in Bangladesh: studied the specifications, learned the running system, ported features between two code versions, redeployed it in the Bangladesh office, configured it for different customers, and personalized cards end to end.",
     "stack": ["Java", "Apache Struts", "EMV", "GlobalPlatform"],
     "href": "/projects/card-personalization/",
     "links": [],
