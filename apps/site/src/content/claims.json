@@ -744,5 +744,14 @@
     "publicSafe": true,
     "approved": true,
     "lastVerified": "2026-12-07"
+  },
+  {
+    "id": "research-guarded-orchestration-talk",
+    "statement": "Nieb Hasan Neom's 18-slide WORKS26 talk, presented at SC26 in Chicago on 15 November 2026, summarizes the published paper. The pCorona backend of 178 per-protein random forests, trained on 652 experiments from 56 studies, reaches 90.76% accuracy, 84.62% weighted F1, and 87.13% AUC-ROC over 5 folds. All 300 workflow scenarios over 50 configurations pass, with 400 executions. Feature extraction is 98.5% correct (2,955 of 3,000 features over 300 cases from 100 dataset rows), lowest for surface modification (97.33%) and base material (98.33%). Over 20 end-to-end runs, time to first token is 1.117 s, tool execution 5.414 s, and total wall-clock 38.053 s. In the recorded walkthrough, with 50 nm particles, a zeta potential of −15 mV, 80% plasma, and 100 mg/L, run 1 predicts 40 of 178 proteins present and run 2, after a what-if surface change, 41 of 178. The work was supported by NSF grant 2451376.",
+    "evidence": "owner's deck (Downloads/SC-Conference/Presentation slide/WORKS’26 Guarded, State-Aware Orchestration.pptx, 2026-11-15) and the owner's PowerPoint PDF export of it, 2026-12-20, slides only; every figure checked on 2026-12-20 against the published paper (pCorona___WORKS26.pdf; SC26-W pp. 513–520, https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100a495/2lkuE4wtKzS); owner asked on 2026-12-20 to add the slides to the guarded-orchestration page",
+    "publicSafe": true,
+    "approved": true,
+    "lastVerified": "2026-12-20",
+    "notes": "The slides are images on the page and a PDF at /slides/works26-guarded-orchestration.pdf; the speaker notes were not exported and must never be published. The 400 executions are the sum of the slide's own per-scenario counts."
   }
 ]

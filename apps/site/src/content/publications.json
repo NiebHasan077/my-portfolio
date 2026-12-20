@@ -14,6 +14,10 @@
         "href": "https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100a495/2lkuE4wtKzS"
       },
       {
+        "label": "Slides",
+        "href": "/slides/works26-guarded-orchestration.pdf"
+      },
+      {
         "label": "Project page",
         "href": "/research/guarded-orchestration/"
       },
@@ -30,7 +34,8 @@
       "publication-works26-accepted",
       "publication-works26-authors",
       "publication-works26-presented",
-      "publication-works26-published"
+      "publication-works26-published",
+      "research-guarded-orchestration-talk"
     ]
   },
   {

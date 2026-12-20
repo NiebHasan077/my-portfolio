@@ -229,6 +229,35 @@ test("guarded orchestration replay blocks until inputs are complete", async ({
   );
 });
 
+test("the guarded orchestration page shows the WORKS26 talk", async ({
+  page,
+}) => {
+  const path = "/research/guarded-orchestration/";
+  // Without JavaScript every slide is already in the page.
+  const html = await (await page.request.get(path)).text();
+  expect(html.match(/\/img\/works26-talk\/slide-\d+\.webp/g)).toHaveLength(18);
+  await page.goto(path);
+  const deck = page.locator("[data-deck]");
+  await expect(deck.locator("img").first()).toHaveAttribute(
+    "alt",
+    /^Slide 1 of 18\. Title slide: Guarded, State-Aware Orchestration/,
+  );
+  const count = deck.locator("[data-count]");
+  await expect(count).toHaveText("1 / 18");
+  await deck.getByRole("button", { name: "Next" }).click();
+  await expect(count).toHaveText("2 / 18");
+  await deck.locator("[data-track]").press("End");
+  await expect(count).toHaveText("18 / 18");
+  await expect(deck.getByRole("button", { name: "Next" })).toBeDisabled();
+  const pdf = await page.request.get(
+    "/slides/works26-guarded-orchestration.pdf",
+  );
+  expect(pdf.headers()["content-type"]).toContain("pdf");
+  await expect(
+    page.locator("#cite").getByRole("link", { name: "Slides (PDF)" }),
+  ).toHaveAttribute("href", "/slides/works26-guarded-orchestration.pdf");
+});
+
 test("Kona pages animate the Kafka change and show no performance figures", async ({
   page,
 }) => {

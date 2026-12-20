@@ -1753,6 +1753,34 @@ button.nb-cat:hover,
   background: #fff;
 }
 
+/* Talk slides: a sideways scroller that snaps one slide at a time */
+.deck-track {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.deck-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.deck-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.deck-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* Small static charts */
 .result-range svg,
 .citations svg,
