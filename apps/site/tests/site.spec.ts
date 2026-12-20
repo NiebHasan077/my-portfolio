@@ -229,6 +229,43 @@ test("guarded orchestration replay blocks until inputs are complete", async ({
   );
 });
 
+test("the guarded orchestration page explains each failure mode and its fix", async ({
+  page,
+}) => {
+  await page.goto("/research/guarded-orchestration/");
+  await expect(page.locator("#hard")).toContainText(
+    "whether the scientific model actually ran",
+  );
+  await page.locator('#hard a[href="#failures"]').click();
+  await expect(page.locator("#failures h2")).toBeInViewport();
+
+  const failures = page.locator("#failures .failure");
+  await expect(failures.locator("h3")).toHaveText([
+    "Premature invocation",
+    "Missed invocation",
+    "State corruption",
+  ]);
+  for (const failure of await failures.all())
+    await expect(failure.locator("dt")).toHaveText([
+      "What goes wrong",
+      "The decision",
+      "What the tests showed",
+    ]);
+  // Each card carries the decision that used to sit in a separate list.
+  await expect(failures.locator("dd b")).toHaveText([
+    "Enforce completeness in the service, not the prompt.",
+    "Keep the language model out of the science.",
+    "Give every follow-up an explicit meaning.",
+  ]);
+  await expect(page.locator("#decisions")).toHaveCount(0);
+  // The page must not claim more than the paper does: no check forces the
+  // call, and six scenarios do not prove reliability for every dialogue.
+  await expect(failures.nth(1)).toContainText("No check can force the call");
+  await expect(page.locator("#failures .note")).toContainText(
+    "do not establish reliability for arbitrary dialogue",
+  );
+});
+
 test("the guarded orchestration page shows the WORKS26 talk", async ({
   page,
 }) => {

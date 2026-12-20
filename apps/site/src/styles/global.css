@@ -1006,6 +1006,63 @@ figure.figure figcaption,
   color: var(--ink);
 }
 
+/* Failure modes: what goes wrong, the decision that answers it, what the tests showed */
+.failures {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.failure {
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.failure h3 {
+  margin-bottom: 0.75rem;
+}
+
+.failure dl {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.failure dl div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.failure dt {
+  padding-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.failure dt.risk {
+  color: var(--bad);
+}
+
+.failure dt.fix {
+  color: var(--released);
+}
+
+.failure dd b {
+  display: block;
+  color: var(--ink);
+}
+
+@media (max-width: 36rem) {
+  .failure dl div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+}
+
 .cite-box {
   padding: 0.9rem 1rem;
   border-radius: 10px;

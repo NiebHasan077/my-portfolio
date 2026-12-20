@@ -17,8 +17,8 @@ const sections = [
   { id: "hard", label: "Why it is hard" },
   { id: "role", label: "My role" },
   { id: "approach", label: "The approach" },
+  { id: "failures", label: "Failure modes and fixes" },
   { id: "conversation", label: "A conversation" },
-  { id: "decisions", label: "Decisions" },
   { id: "results", label: "Results" },
   { id: "talk", label: "The talk" },
   { id: "cite", label: "Links and citation" },
@@ -43,18 +43,22 @@ const sections = [
   <section id="problem">
     <h2>The problem</h2>
     <p>
-      Scientists publish trained prediction models so others can reuse them, but the models usually arrive as code, notebooks, or command-line tools. Using one means knowing the exact input names, types, and units. A language model in front of the model could take a plain-language description instead, but function calling only gives it a way to call a tool. It does not say when a scientific input is complete, or what a correction should change.
+      Scientists publish trained prediction models so others can reuse them, but the models usually arrive as code, notebooks, or command-line tools. Using one means knowing the exact input names, types, and units. A language model in front of the scientific model could take a plain-language description instead, and function calling gives it a typed way to make the call.
     </p>
   </section>
 
   <section id="hard">
     <h2>Why it is hard</h2>
+    <p>A typed function call is not a scientific workflow. Function calling leaves four things undefined:</p>
     <ul class="bullets">
-      <li>Inputs often arrive over several turns, and a missing value has to stop the run rather than be guessed.</li>
-      <li>Every value must reach the model with the right name and type.</li>
-      <li>When a scientist corrects one input or asks a what-if question, nothing else may change; when they start a new sample, nothing old may carry over.</li>
-      <li>A fluent answer from the language model is not evidence that the model ran.</li>
+      <li>when input gathered over several turns is complete;</li>
+      <li>how the values become the workflow's state;</li>
+      <li>what a follow-up message changes in that state;</li>
+      <li>whether the scientific model actually ran.</li>
     </ul>
+    <p>
+      Those gaps let three failures through: premature invocation, missed invocation, and state corruption. All three are silent: the conversation looks normal, so the scientist cannot tell that anything went wrong. The check therefore has to sit outside the language model, in front of the scientific model. <a href="#failures">Failure modes and fixes</a> covers each one.
+    </p>
   </section>
 
   <section id="role">
@@ -87,19 +91,44 @@ const sections = [
     </p>
   </section>
 
+  <section id="failures">
+    <h2>Failure modes and fixes</h2>
+    <p>
+      Each failure mode is answered by one design decision and checked by a test. The tests are the paper's reliability evaluation: six scenarios, each run on 50 nanoparticle configurations, using the production prompt and service code with a mock backend. A scenario passes only when the backend's execution count and all ten arguments are correct, whatever the chat says.
+    </p>
+    <div class="failures">
+      <div class="failure">
+        <h3>Premature invocation</h3>
+        <dl>
+          <div><dt class="risk">What goes wrong</dt><dd>The scientific model runs before every input is in. Its preprocessing fills each gap with a median or most common value, even when an input arrives under a misspelled name, so the prediction still looks normal.</dd></div>
+          <div><dt class="fix">The decision</dt><dd><b>Enforce completeness in the service, not the prompt.</b> The prompt tells the language model when to call the tool, but three checks in service code guard every run. The tool schema marks all ten inputs as required and typed. Key translation maps each name to the scientific model's exact column name. A completeness recheck on the translated values blocks the run if any is missing or null, and returns the missing names so the language model can ask for them. Nothing incomplete reaches the backend, whatever the language model decides.</dd></div>
+          <div><dt>What the tests showed</dt><dd>With the centrifugation values left out, the language model made no tool attempt in any of the 50 configurations. When the missing values arrived in a second message, every case ran exactly once, with the correct ten values.</dd></div>
+        </dl>
+      </div>
+      <div class="failure">
+        <h3>Missed invocation</h3>
+        <dl>
+          <div><dt class="risk">What goes wrong</dt><dd>The language model answers from the knowledge in its own parameters, and the scientific model never runs. A fluent answer is not evidence that the scientific model ran.</dd></div>
+          <div><dt class="fix">The decision</dt><dd><b>Keep the language model out of the science.</b> It interprets and explains, but every prediction comes from the scientific model, returned as data before it is narrated. The service owns the tool and labels every outcome as executed, rejected, or failed, so neither a reply in plain language nor a blocked call counts as a run. No check can force the call, though: the prompt tells the language model to call once every value is in, and whether it does is measured, not assumed.</dd></div>
+          <div><dt>What the tests showed</dt><dd>Given a complete description, the backend ran exactly once, with the expected ten values, in all 50 configurations.</dd></div>
+        </dl>
+      </div>
+      <div class="failure">
+        <h3>State corruption</h3>
+        <dl>
+          <div><dt class="risk">What goes wrong</dt><dd>A follow-up message changes, drops, or carries over inputs it should not: a correction silently alters an unrelated value, or a new sample inherits values from the last one.</dd></div>
+          <div><dt class="fix">The decision</dt><dd><b>Give every follow-up an explicit meaning.</b> After each accepted run, the service stores the accepted inputs under their canonical names and adds them to later prompts. A correction and a what-if each change one value and keep the other nine; a new sample clears the stored state and starts from nothing.</dd></div>
+          <div><dt>What the tests showed</dt><dd>In all 50 corrections only zeta potential changed, and in all 50 what-if cases only surface modification changed. Every new-sample request replaced the earlier values with the new sample's.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="note">The six scenarios use one language model and do not establish reliability for arbitrary dialogue. The rules are measured, not formally verified.</p>
+  </section>
+
   <section id="conversation">
     <h2>A conversation</h2>
     <p>Step through a session to watch the inputs fill in, the backend stay blocked until all ten are present, and what-if, correction, and reset each change the state differently.</p>
     <GuardedReplay />
-  </section>
-
-  <section id="decisions">
-    <h2>Decisions</h2>
-    <ol class="decisions">
-      <li><b>Enforce completeness in the service, not the prompt.</b> The prompt tells the language model when to call the tool, but the service checks the inputs again before anything runs. Nothing incomplete reaches the backend, whatever the model decides.</li>
-      <li><b>Give every follow-up an explicit meaning.</b> A correction and a what-if each change one value and keep the others; a new sample starts from nothing. The rules live in the workflow, not in the model's judgment.</li>
-      <li><b>Keep the language model out of the science.</b> It interprets and explains, but every prediction comes from the trained model, returned as data before it is narrated.</li>
-    </ol>
   </section>
 
   <section id="results">
