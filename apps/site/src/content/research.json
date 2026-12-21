@@ -82,6 +82,7 @@
     "claimIds": [
       "research-data-movement-optimizer",
       "research-optimizer-implementation",
+      "research-optimizer-architecture",
       "research-optimizer-results"
     ]
   }

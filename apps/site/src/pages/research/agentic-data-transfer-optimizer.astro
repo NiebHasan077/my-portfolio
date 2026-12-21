@@ -1,5 +1,6 @@
 ---
 import Flow from "../../components/Flow.astro";
+import OptimizerArchitecture from "../../components/OptimizerArchitecture.astro";
 import TuningToy from "../../components/TuningToy.astro";
 import CaseLayout from "../../layouts/CaseLayout.astro";
 import { research } from "../../content";
@@ -12,6 +13,7 @@ const sections = [
   { id: "try", label: "Try it" },
   { id: "role", label: "My role" },
   { id: "approach", label: "The approach" },
+  { id: "architecture", label: "Architecture" },
   { id: "results", label: "Results" },
   { id: "decisions", label: "Decisions" },
   { id: "evaluation", label: "What comes next" },
@@ -88,6 +90,14 @@ const rangeTicks = [85, 90, 95, 100];
       ]}
       loop="Each action is evaluated at the next interval, closing an observe, reason, act, evaluate loop."
     />
+  </section>
+
+  <section id="architecture">
+    <h2>Architecture</h2>
+    <p>
+      The transfer system and the optimizer are separate parts. Worker processes on the sender move the data, and the optimizer steers them only through shared state, by changing how many are active.
+    </p>
+    <OptimizerArchitecture />
   </section>
 
   <section id="results">

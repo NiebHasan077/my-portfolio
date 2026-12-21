@@ -1106,6 +1106,246 @@ figure.figure figcaption,
   border-bottom: 0;
 }
 
+/* Component diagram: nodes hold boxes, labelled arrows join them, and the
+   worker rows and the wire between the nodes share one column grid. */
+.arch {
+  --arch-pad: 0.9rem;
+  --arch-cols: 1fr 1fr 1fr 1.5rem 1fr;
+}
+
+.arch-node {
+  padding: var(--arch-pad);
+  border: 1px solid var(--rule-strong);
+  border-radius: 12px;
+  background: var(--tint);
+}
+
+.arch-kicker {
+  margin-bottom: 0.6rem;
+  color: var(--accent-strong);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.arch-box {
+  padding: 0.75rem var(--arch-pad);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.arch-box > strong {
+  display: block;
+  color: var(--ink);
+}
+
+.arch-box > span {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.arch-box > ul:not([class]) {
+  margin-top: 0.35rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.arch-cols,
+.arch-stack {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.arch-stack {
+  align-content: start;
+}
+
+@media (min-width: 40rem) {
+  .arch-cols {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+
+.arch-phases {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 0.6rem;
+}
+
+.arch-phases li {
+  position: relative;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+}
+
+.arch-phases li:not(:last-child)::after {
+  content: "↓";
+  position: absolute;
+  left: 50%;
+  bottom: -1.2rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.2rem;
+  transform: translateX(-50%);
+}
+
+.arch-phases b {
+  display: block;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.arch-phases span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.arch-phases li.model {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+
+.arch-phases li.model b {
+  color: var(--accent-strong);
+}
+
+.arch-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.arch-legend i {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.35rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+}
+
+.arch-legend i.model {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+
+.arch-workers,
+.arch-wire {
+  display: grid;
+  grid-template-columns: var(--arch-cols);
+  gap: 0.4rem;
+}
+
+.arch-workers {
+  margin-top: 0.6rem;
+}
+
+.arch-workers li {
+  padding: 0.3rem 0.2rem;
+  border: 1px solid var(--released);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.arch-workers li span {
+  display: block;
+  color: var(--released);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.arch-workers li.paused {
+  border-style: dashed;
+  border-color: var(--rule-strong);
+  color: var(--muted);
+}
+
+.arch-workers li.paused span {
+  color: var(--muted);
+}
+
+.arch-workers li.arch-more {
+  padding-inline: 0;
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.arch-link {
+  margin: 0.45rem 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+/* The wire lines up with the worker columns: node padding, node border, box
+   padding, and box border on each side. */
+.arch-wire {
+  position: relative;
+  height: 3.4rem;
+  padding-inline: calc(var(--arch-pad) * 2 + 2px);
+}
+
+.arch-wire i {
+  position: relative;
+  justify-self: center;
+  width: 2px;
+}
+
+.arch-wire i.on {
+  background: var(--released);
+}
+
+.arch-wire i.on::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  bottom: 0;
+  border: 5px solid transparent;
+  border-top: 7px solid var(--released);
+  border-bottom: 0;
+}
+
+.arch-wire p {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--arch-pad) * 2 + 2px);
+  width: 46%;
+  color: var(--accent-strong);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: right;
+  transform: translateY(-50%);
+}
+
+/* On a phone the label must stay clear of the third worker's connection. */
+@media (max-width: 40rem) {
+  .arch-wire {
+    height: 4.2rem;
+  }
+
+  .arch-wire p {
+    width: 31%;
+  }
+}
+
 /* A pipeline: numbered steps joined by a line, across on wide screens and
    down on phones. The same steps are an ordered list for screen readers. */
 .flow {
