@@ -217,6 +217,20 @@ test("keyboard focus is visible", async ({ page }, info) => {
   ).not.toBe("none");
 });
 
+test("NetBench lists its five research questions", async ({ page }) => {
+  await page.goto("/research/netbench/");
+  await expect(page.locator("#evidence .rqs li b")).toHaveText([
+    /^RQ1/,
+    /^RQ2/,
+    /^RQ3/,
+    /^RQ4/,
+    /^RQ5/,
+  ]);
+  await expect(page.locator("#evidence .rqs li").last()).toContainText(
+    "preliminary case study",
+  );
+});
+
 test("NetBench explorer filters real questions", async ({ page }) => {
   await page.goto("/research/netbench/");
   const explorer = page.locator("[data-explorer]");

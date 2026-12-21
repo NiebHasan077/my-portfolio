@@ -104,10 +104,15 @@ const sections = [
     <p>
       Eight open-weight models from 1B to 27B parameters answer every item in up to eight variants, alongside three frontier API models answering closed-book. Two independent LLM judges score every answer, and a two-expert human study validates the primary judge.
     </p>
+    <p>The paper asks five research questions:</p>
+    <ul class="bullets rqs">
+      <li><b>RQ1 · Adaptation and model scale.</b> How do continued pre-training and supervised fine-tuning affect the quality of networking answers, and how do their benefits vary with model size?</li>
+      <li><b>RQ2 · Retrieval.</b> How does retrieval affect answer quality across models, question difficulties, and networking skills?</li>
+      <li><b>RQ3 · APIs and local cost.</b> How do local models compare with closed-book API models in answer quality, and what do they need to run locally?</li>
+      <li><b>RQ4 · Reliability.</b> How stable are the findings across graders, statistical tests, and the threshold for a difference that matters?</li>
+      <li><b>RQ5 · Transfer control.</b> Can local language-model agents use transfer measurements to adjust concurrency during a transfer? This one is a preliminary case study.</li>
+    </ul>
     <ScoreGrid />
-    <p>
-      Five research questions frame the study: which adaptation recipe moves networking knowledge, how consistent the effects are across model families and sizes, what retrieval adds compared with changing the weights, how close adapted open models come to frontier APIs and at what inference cost, and how often statistical significance overstates a difference that matters.
-    </p>
     <p>
       <code>make reproduce</code> regenerates every CSV, table, and figure behind the paper from the committed judged outputs, and fails if anything comes back different. It runs on every push.
     </p>
