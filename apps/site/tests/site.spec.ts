@@ -85,27 +85,33 @@ test("the tuning toy lets the agent search and says it is an illustration", asyn
   await expect(toy.locator(".probe")).toHaveCount(0);
 });
 
-test("the optimizer page shows its component diagram", async ({ page }) => {
+test("the optimizer page shows its five-tier architecture", async ({
+  page,
+}) => {
   await page.goto("/research/agentic-data-transfer-optimizer/");
   const arch = page.locator("#architecture .arch");
-  await expect(arch.locator(".arch-kicker")).toHaveText([
-    "Sender node",
-    "Receiver node",
+  await expect(arch.locator(".arch-tier")).toHaveText([
+    /Tier 1\s+Signal collection/,
+    /Tier 2\s+Feature engineering/,
+    /Tier 3\s+LLM reasoning/,
+    /Tier 4\s+Execution safety/,
+    /Tier 5\s+Learning and logging/,
   ]);
-  await expect(arch.locator(".arch-phases b")).toHaveText([
-    "Observe",
-    "Diagnose",
-    "Decide",
-    "Act",
-    "Evaluate",
+  await expect(arch.locator(".arch-collectors strong")).toHaveText([
+    "TCP collector",
+    "I/O collector",
+    "Transfer collector",
+    "Kernel collector",
   ]);
+  await expect(arch.locator(".arch-tiers > li.model")).toContainText(
+    "Diagnostic agent",
+  );
   // One connection is drawn for each active sender worker, and none for a
   // paused one.
   await expect(arch.locator(".arch-wire i.on")).toHaveCount(
     await arch.locator(".arch-workers li:has-text('Active')").count(),
   );
-  await expect(arch).toContainText("TCP connections, one per active worker");
-  // Unpublished internals of the design stay out of the public diagram.
+  // Internals the owner has not published stay out of the public diagram.
   await expect(arch).not.toContainText(/response curve|evidence net|gate/i);
   // The diagram must fit a phone without sideways scrolling.
   expect(

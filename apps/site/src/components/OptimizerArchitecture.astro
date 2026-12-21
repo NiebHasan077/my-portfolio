@@ -1,17 +1,50 @@
 ---
-// Component diagram of the Agentic Data Transfer Optimizer: the sender node,
-// the TCP connections, and the receiver node. Static HTML, no script. It shows
-// the structure only; the optimizer's internals stay at the level the page
-// already describes.
-const phases = [
-  { name: "Observe", text: "Collector threads sample the telemetry; code turns it into features.", model: false },
-  { name: "Diagnose", text: "The Diagnostic agent assesses the transfer.", model: true },
-  { name: "Decide", text: "The Decision agent recommends more, fewer, or the same streams.", model: true },
-  { name: "Act", text: "Guardrails bound the change, then set the active-worker count.", model: false },
-  { name: "Evaluate", text: "Measure the result; write the journal and memory.", model: false },
+// The Agentic Data Transfer Optimizer's five-tier pipeline, and the transfer it
+// steers. Static HTML, no script. It follows the overview in the project's
+// agentic README; internals the owner has not published stay out.
+const collectors = [
+  { name: "TCP collector", text: "Retransmissions, RTT variance, congestion window" },
+  { name: "I/O collector", text: "CPU I/O wait, idle time, soft interrupts" },
+  { name: "Transfer collector", text: "Throughput, active workers" },
+  { name: "Kernel collector", text: "NIC drops, network soft interrupts" },
+];
+const tiers = [
+  {
+    name: "Feature engineering",
+    model: false,
+    rows: [
+      { name: "Feature engineer", text: "→ feature vector, computed from the samples" },
+      { name: "Trigger engine", text: "→ trigger level, how urgent this cycle is" },
+    ],
+  },
+  {
+    name: "LLM reasoning",
+    model: true,
+    rows: [
+      { name: "Diagnostic agent", text: "→ diagnosis: bottleneck, phase, and trend" },
+      { name: "Decision agent", text: "→ decision: increase, hold, or decrease, and the new concurrency" },
+    ],
+  },
+  {
+    name: "Execution safety",
+    model: false,
+    rows: [
+      { name: "Execution governor", text: "bounded delta, oscillation guard, graduated ramp, rollback memory" },
+      { name: "Heuristic fallback", text: "when the model gives no decision" },
+    ],
+  },
+  {
+    name: "Learning and logging",
+    model: false,
+    rows: [
+      { name: "Journal logger", text: "a JSONL and CSV record of every cycle" },
+      { name: "Agentic memory", text: "context from recent cycles" },
+      { name: "Evaluation tools", text: "analyze, compare, and replay runs" },
+    ],
+  },
 ];
 // The last worker stands for "N"; a gap before it stands for the ones between.
-const senderWorkers = [
+const workers = [
   { name: "Worker 1", active: true },
   { name: "Worker 2", active: false },
   { name: "Worker 3", active: true },
@@ -20,72 +53,57 @@ const senderWorkers = [
 const withGap = <T,>(items: T[]) => [...items.slice(0, -1), null, items[items.length - 1]];
 ---
 
-<figure class="figure arch" aria-label="Component diagram of the Agentic Data Transfer Optimizer">
+<figure class="figure arch" aria-label="Architecture of the Agentic Data Transfer Optimizer">
   <div class="arch-node">
-    <p class="arch-kicker">Sender node</p>
+    <p class="arch-kicker">Agentic pipeline · one pass per probing interval</p>
 
-    <div class="arch-box">
-      <strong>Main process</strong>
-      <ul>
-        <li>Finds the files and splits them into chunks</li>
-        <li>Fills the chunk queue</li>
-        <li>Starts the workers, the optimizer, and throughput reporting</li>
-      </ul>
-    </div>
-
-    <p class="arch-link"><span aria-hidden="true">↓</span> starts</p>
-
-    <div class="arch-cols">
-      <div class="arch-box">
-        <strong>Agentic optimizer</strong>
-        <span>One pass at every probing interval.</span>
-        <ol class="arch-phases">
+    <ol class="arch-tiers">
+      <li class="arch-box">
+        <p class="arch-tier"><b>Tier 1</b> Signal collection <i>Code, no LLM</i></p>
+        <ul class="arch-collectors">
           {
-            phases.map((phase) => (
-              <li class:list={{ model: phase.model }}>
-                <b>{phase.name}</b>
-                <span>{phase.text}</span>
+            collectors.map((collector) => (
+              <li>
+                <strong>{collector.name}</strong>
+                <span>{collector.text}</span>
               </li>
             ))
           }
-        </ol>
-        <p class="arch-legend">
-          <span><i aria-hidden="true"></i>Code</span>
-          <span><i class="model" aria-hidden="true"></i>Small local language model</span>
-        </p>
-      </div>
+        </ul>
+      </li>
+      {
+        tiers.map((tier, index) => (
+          <li class:list={["arch-box", { model: tier.model }]}>
+            <p class="arch-tier">
+              <b>Tier {index + 2}</b> {tier.name} <i>{tier.model ? "Two agents, small local model" : "Code"}</i>
+            </p>
+            <ul class="arch-rows">
+              {tier.rows.map((row) => (
+                <li>
+                  <strong>{row.name}</strong> <span>{row.text}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
 
-      <div class="arch-stack">
-        <div class="arch-box">
-          <strong>Telemetry sources</strong>
-          <span>Read by Observe.</span>
-          <ul>
-            <li>TCP socket statistics</li>
-            <li>Host CPU and I/O load</li>
-            <li>Transfer throughput</li>
-          </ul>
-        </div>
-        <div class="arch-box">
-          <strong>Shared state</strong>
-          <span>Written by Act; read by every worker.</span>
-          <ul>
-            <li>Active-worker count</li>
-            <li>On/off flag for each worker</li>
-            <li>Chunk queue</li>
-            <li>Throughput log</li>
-          </ul>
-        </div>
-      </div>
-    </div>
+  <p class="arch-link">
+    <span aria-hidden="true">↓</span> the next concurrency switches sender workers on or off
+    <span class="arch-sep" aria-hidden="true">·</span>
+    <span aria-hidden="true">↑</span> the collectors sample the running transfer
+  </p>
 
-    <p class="arch-link"><span aria-hidden="true">↓</span> each worker follows its flag and takes chunks from the queue</p>
-
+  <div class="arch-node">
+    <p class="arch-kicker">Sender node</p>
     <div class="arch-box">
       <strong>Worker pool</strong>
       <span>One process per stream. An active worker opens a TCP connection and sends chunks with zero-copy <code>sendfile()</code>.</span>
       <ul class="arch-workers">
         {
-          withGap(senderWorkers).map((worker) =>
+          withGap(workers).map((worker) =>
             worker ? (
               <li class:list={{ paused: !worker.active }}>
                 {worker.name}
@@ -103,30 +121,18 @@ const withGap = <T,>(items: T[]) => [...items.slice(0, -1), null, items[items.le
   </div>
 
   <div class="arch-wire">
-    {withGap(senderWorkers).map((worker) => <i class:list={{ on: worker?.active }} aria-hidden="true" />)}
+    {withGap(workers).map((worker) => <i class:list={{ on: worker?.active }} aria-hidden="true" />)}
     <p>TCP connections, one per active worker</p>
   </div>
 
   <div class="arch-node">
     <p class="arch-kicker">Receiver node</p>
-
-    <div class="arch-box">
-      <strong>Main process (listener)</strong>
-      <ul>
-        <li>Binds the listening socket</li>
-        <li>Receives the file-count handshake</li>
-        <li>Starts the receiver workers</li>
-      </ul>
-    </div>
-
-    <p class="arch-link"><span aria-hidden="true">↓</span> starts</p>
-
     <div class="arch-box">
       <strong>Receiver worker pool</strong>
       <span>Each worker accepts a connection, reads each chunk's header, receives the data, and writes it.</span>
       <ul class="arch-workers">
         {
-          withGap(senderWorkers).map((worker) =>
+          withGap(workers).map((worker) =>
             worker ? (
               <li>{worker.name}</li>
             ) : (
@@ -138,12 +144,10 @@ const withGap = <T,>(items: T[]) => [...items.slice(0, -1), null, items[items.le
         }
       </ul>
     </div>
-
-    <p class="arch-link"><span aria-hidden="true">↓</span> writes to disk, or discards the data in network-only tests</p>
   </div>
 
   <figcaption>
-    Redrawn for this site from the project's architecture document. The optimizer never touches the data path: it only
-    changes how many workers are active.
+    Redrawn for this site from the project's design notes. The pipeline never touches the data path: it only changes how
+    many sender workers are active.
   </figcaption>
 </figure>

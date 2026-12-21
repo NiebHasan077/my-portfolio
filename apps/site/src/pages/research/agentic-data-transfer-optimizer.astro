@@ -95,7 +95,7 @@ const rangeTicks = [85, 90, 95, 100];
   <section id="architecture">
     <h2>Architecture</h2>
     <p>
-      The transfer system and the optimizer are separate parts. Worker processes on the sender move the data, and the optimizer steers them only through shared state, by changing how many are active.
+      The optimizer is a five-tier pipeline that runs once per probing interval. Code collects the signals and computes the features, two agents reason about them, and code checks the result before anything changes. The pipeline's only output is the next concurrency: how many sender workers are active.
     </p>
     <OptimizerArchitecture />
   </section>

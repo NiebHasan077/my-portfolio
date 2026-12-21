@@ -1106,8 +1106,8 @@ figure.figure figcaption,
   border-bottom: 0;
 }
 
-/* Component diagram: nodes hold boxes, labelled arrows join them, and the
-   worker rows and the wire between the nodes share one column grid. */
+/* Architecture diagram: nodes hold boxes, arrows join the pipeline's tiers,
+   and the worker rows and the wire between the nodes share one column grid. */
 .arch {
   --arch-pad: 0.9rem;
   --arch-cols: 1fr 1fr 1fr 1.5rem 1fr;
@@ -1151,97 +1151,104 @@ figure.figure figcaption,
   font-size: 0.875rem;
 }
 
-.arch-box > ul:not([class]) {
-  margin-top: 0.35rem;
-  padding-left: 1.1rem;
-  list-style: disc;
-}
-
-.arch-cols,
-.arch-stack {
+.arch-tiers {
   display: grid;
-  gap: 0.6rem;
+  gap: 1.2rem;
 }
 
-.arch-stack {
-  align-content: start;
-}
-
-@media (min-width: 40rem) {
-  .arch-cols {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  }
-}
-
-.arch-phases {
-  display: grid;
-  gap: 1.1rem;
-  margin-top: 0.6rem;
-}
-
-.arch-phases li {
+.arch-tiers > li {
   position: relative;
-  padding: 0.4rem 0.65rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: 8px;
 }
 
-.arch-phases li:not(:last-child)::after {
+.arch-tiers > li:not(:last-child)::after {
   content: "↓";
   position: absolute;
   left: 50%;
-  bottom: -1.2rem;
+  bottom: -1.25rem;
   color: var(--muted);
   font-size: 0.8125rem;
   line-height: 1.2rem;
   transform: translateX(-50%);
 }
 
-.arch-phases b {
-  display: block;
+.arch-tiers > li.model {
+  border-color: var(--accent);
+}
+
+.arch-tier {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.5rem;
   color: var(--ink);
+  font-weight: 600;
+}
+
+.arch-tier b {
+  color: var(--accent-strong);
   font-family: var(--mono);
   font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.arch-phases span {
-  display: block;
+.arch-tier i {
+  margin-left: auto;
   color: var(--muted);
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.arch-tiers > li.model .arch-tier i {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.arch-collectors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 40rem) {
+  .arch-collectors {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.arch-collectors li {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+}
+
+.arch-collectors strong,
+.arch-rows strong {
+  color: var(--ink);
   font-size: 0.875rem;
 }
 
-.arch-phases li.model {
-  border-color: var(--accent);
-  background: var(--tint);
+.arch-collectors strong,
+.arch-collectors span {
+  display: block;
 }
 
-.arch-phases li.model b {
-  color: var(--accent-strong);
-}
-
-.arch-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 1rem;
-  margin-top: 0.6rem;
+.arch-collectors span {
   color: var(--muted);
   font-size: 0.8125rem;
 }
 
-.arch-legend i {
-  display: inline-block;
-  width: 0.7rem;
-  height: 0.7rem;
-  margin-right: 0.35rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: 3px;
+.arch-rows {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
 }
 
-.arch-legend i.model {
-  border-color: var(--accent);
-  background: var(--tint);
+.arch-rows span {
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 .arch-workers,
@@ -1288,10 +1295,14 @@ figure.figure figcaption,
 }
 
 .arch-link {
-  margin: 0.45rem 0;
+  margin: 0.6rem 0;
   color: var(--muted);
   font-size: 0.8125rem;
   text-align: center;
+}
+
+.arch-sep {
+  margin: 0 0.35rem;
 }
 
 /* The wire lines up with the worker columns: node padding, node border, box
